@@ -1,0 +1,126 @@
+:root {
+  --paper: #f6f3ec;
+  --card: #fffdf8;
+  --ink: #22281f;
+  --quiet: #5d6457;
+  --line: #ddd8ca;
+  --green: #1f6b43;
+  --red: #a8321f;
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.brand {
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+}
+
+button {
+  min-height: 3rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.periods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.periods button[aria-pressed='true'] {
+  color: var(--card);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.result {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.result > p:only-child {
+  margin: 0;
+}
+
+.retry {
+  padding: 0 1.25rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--quiet);
+}
+
+.profit {
+  margin: 0.25rem 0 0;
+  font-size: clamp(2.5rem, 13vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.loss {
+  color: var(--red);
+}
+
+.message {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+}
+
+dl {
+  margin: 1.5rem 0 0;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.125rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--quiet);
+}

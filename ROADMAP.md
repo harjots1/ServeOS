@@ -11,7 +11,10 @@ First pilot: Akbar Restaurant.
   - [x] Add and list expenses
   - [x] Add and list daily sales
 - [x] Step 3: Calculate daily, weekly and monthly profit, and delete mistaken expenses
-- [ ] Step 4: Three simple screens in React: Home, Add sales, Add expense
+- [ ] Step 4: Three simple screens in React
+  - [x] Home
+  - [ ] Add sales
+  - [ ] Add expense, with a warning before adding the same one twice
 - [ ] Step 5: Login, with owner and staff roles
 - [ ] Step 6: Put it online and pilot it at Akbar
 

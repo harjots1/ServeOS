@@ -13,6 +13,11 @@ ServeOS is in early development. It saves daily sales and expenses for each rest
 | Dec 22, 2026 | Step 1: first running backend |
 | Dec 22, 2026 | Step 2: daily sales and expenses saved in PostgreSQL, with 14 automated tests |
 | Dec 22, 2026 | Step 3: real profit by day, week and month, with rent spread across its month. 25 automated tests |
+| Dec 22, 2026 | Step 4, part 1: website Home screen showing profit in plain words. 9 website tests |
+
+**Step 4: the Home screen** (made-up numbers)
+
+<img src="docs/screenshots/step-4-home.png" alt="ServeOS Home screen showing a profit of 1,185 dollars, with sales and expenses below" width="420">
 
 **Step 3: profit for one day, calculated from saved sales and expenses** (made-up numbers)
 
@@ -24,13 +29,15 @@ ServeOS is in early development. It saves daily sales and expenses for each rest
 
 ## Built with
 
-Java 21, Spring Boot, PostgreSQL, Flyway, Docker and Testcontainers. A React website is planned.
+- **Website:** React and Vite, tested with Vitest
+- **Backend:** Java 21 and Spring Boot, tested with JUnit and Testcontainers
+- **Database:** PostgreSQL in Docker, with Flyway for table changes
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    Browser --> Controller --> Service --> Repository --> PostgreSQL
+    Website --> Controller --> Service --> Repository --> PostgreSQL
 ```
 
 - Every sale and expense belongs to one restaurant.
@@ -41,12 +48,13 @@ flowchart LR
 
 ## Run it on Windows
 
-You need Java 21 (Eclipse Temurin) and Docker Desktop.
+You need Java 21 (Eclipse Temurin), Node.js and Docker Desktop.
 
 1. Copy `.env.example` to `.env` and choose a password.
 2. Start Docker Desktop.
-3. Run `start-backend.cmd`.
-4. Open <http://localhost:8080/api/restaurants/1/daily-sales>.
+3. Run `start-backend.cmd` and leave it open.
+4. In a second window, run `start-website.cmd`.
+5. Open <http://localhost:5173>.
 
 ## API
 
@@ -68,3 +76,9 @@ With Docker running and `JAVA_HOME` set to Java 21, run this in the `backend` fo
 ```
 
 The tests use their own temporary database.
+
+For the website, run this in the `frontend` folder:
+
+```powershell
+npm test
+```
