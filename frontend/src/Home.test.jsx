@@ -17,6 +17,7 @@ function summary(values) {
     daysWithoutSales: 0,
     salesLines: [],
     expenseLines: [],
+    categoryTotals: [],
     ...values,
   };
 }
@@ -25,6 +26,7 @@ const rent = {
   id: 6,
   date: '2026-12-22',
   category: 'RENT',
+  item: null,
   note: null,
   amount: 3100,
   spreadOverMonth: true,
@@ -144,4 +146,17 @@ it('opens a month from the year view', async () => {
 
   expect(await screen.findByText(`March ${lastYear}`)).toBeTruthy();
   expect(fetch.mock.lastCall[0]).toContain(`period=MONTH&date=${lastYear}-03-31`);
+});
+
+it('shows where the money went', async () => {
+  const totals = [
+    { category: 'RENT', total: 2200, percent: 90 },
+    { category: 'FOOD', total: 250, percent: 10 },
+  ];
+  vi.stubGlobal('fetch', vi.fn(() => reply(summary({ expenses: 2450, profit: -2450, categoryTotals: totals }))));
+  render(<Home />);
+
+  expect(await screen.findByText('Where your money went')).toBeTruthy();
+  expect(screen.getByText('Groceries')).toBeTruthy();
+  expect(screen.getByText('90%', { exact: false })).toBeTruthy();
 });

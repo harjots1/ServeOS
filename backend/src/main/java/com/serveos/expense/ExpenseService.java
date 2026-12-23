@@ -28,7 +28,7 @@ public class ExpenseService {
 	public ExpenseResponse add(Long restaurantId, ExpenseRequest request) {
 		Restaurant restaurant = findRestaurant(restaurantId);
 		Expense expense = new Expense(restaurant, request.date(), request.amount(), request.category(),
-				request.note(), request.shouldSpread());
+				request.cleanItem(), request.note(), request.shouldSpread());
 
 		return ExpenseResponse.from(expenses.save(expense));
 	}

@@ -55,9 +55,9 @@ class ProfitApiTests {
 		addSales(restaurant, 21, "800.00");
 		addSales(restaurant, 22, "1000.00");
 		addSales(restaurant, 23, "9999.00");
-		expenses.save(new Expense(restaurant, december(1), new BigDecimal("3100.00"), RENT, null, true));
-		expenses.save(new Expense(restaurant, december(21), new BigDecimal("50.00"), FOOD, null, false));
-		expenses.save(new Expense(restaurant, december(22), new BigDecimal("200.00"), FOOD, null, false));
+		expenses.save(new Expense(restaurant, december(1), new BigDecimal("3100.00"), RENT, null, null, true));
+		expenses.save(new Expense(restaurant, december(21), new BigDecimal("50.00"), FOOD, null, null, false));
+		expenses.save(new Expense(restaurant, december(22), new BigDecimal("200.00"), FOOD, null, null, false));
 	}
 
 	@Test
@@ -86,6 +86,18 @@ class ProfitApiTests {
 	}
 
 	@Test
+	void addsUpEachCategoryBiggestFirst() throws Exception {
+		// Rent: 22 days of $100. Groceries: $50 + $200.
+		profit(restaurant.getId(), "MONTH").andExpect(jsonPath("$.categoryTotals.length()").value(2))
+			.andExpect(jsonPath("$.categoryTotals[0].category").value("RENT"))
+			.andExpect(jsonPath("$.categoryTotals[0].total").value(2200.00))
+			.andExpect(jsonPath("$.categoryTotals[0].percent").value(90))
+			.andExpect(jsonPath("$.categoryTotals[1].category").value("FOOD"))
+			.andExpect(jsonPath("$.categoryTotals[1].total").value(250.00))
+			.andExpect(jsonPath("$.categoryTotals[1].percent").value(10));
+	}
+
+	@Test
 	void countsDaysWithoutSales() throws Exception {
 		profit(restaurant.getId(), "DAY").andExpect(jsonPath("$.daysWithoutSales").value(0));
 		// Sales exist for December 1, 21 and 22, so 19 of the first 22 days are missing.
@@ -94,8 +106,8 @@ class ProfitApiTests {
 
 	@Test
 	void calculatesTheYearSoFar() throws Exception {
-		expenses.save(new Expense(restaurant, LocalDate.of(2026, 1, 31), new BigDecimal("40.00"), FOOD, null, false));
-		expenses.save(new Expense(restaurant, LocalDate.of(2025, 12, 31), new BigDecimal("70.00"), FOOD, null, false));
+		expenses.save(new Expense(restaurant, LocalDate.of(2026, 1, 31), new BigDecimal("40.00"), FOOD, null, null, false));
+		expenses.save(new Expense(restaurant, LocalDate.of(2025, 12, 31), new BigDecimal("70.00"), FOOD, null, null, false));
 
 		expectProfit("YEAR", "2026-01-01", 2300.00, 2490.00, -190.00);
 	}

@@ -39,6 +39,9 @@ public class Expense {
 	@Enumerated(EnumType.STRING)
 	private ExpenseCategory category;
 
+	// A name inside the category, such as "Electricity". Can be empty.
+	private String item;
+
 	private String note;
 
 	private boolean spreadOverMonth;
@@ -47,11 +50,12 @@ public class Expense {
 	}
 
 	public Expense(Restaurant restaurant, LocalDate expenseDate, BigDecimal amount, ExpenseCategory category,
-			String note, boolean spreadOverMonth) {
+			String item, String note, boolean spreadOverMonth) {
 		this.restaurant = restaurant;
 		this.expenseDate = expenseDate;
 		this.amount = amount;
 		this.category = category;
+		this.item = item;
 		this.note = note;
 		this.spreadOverMonth = spreadOverMonth;
 	}
@@ -70,6 +74,10 @@ public class Expense {
 
 	public ExpenseCategory getCategory() {
 		return category;
+	}
+
+	public String getItem() {
+		return item;
 	}
 
 	public String getNote() {

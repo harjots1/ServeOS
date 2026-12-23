@@ -21,7 +21,9 @@ There are no dates. Each phase ends with something that works, and the next phas
 - [ ] Run all tests on GitHub after every push (GitHub Actions)
 - [x] See and remove sales and expenses
 - [ ] Correct an entry without removing it first
-- [ ] Show where the money went, by category
+- [x] Show where the money went, by category
+- [x] Name what was paid inside a category, such as Electricity, or type your own
+- [ ] Employees with hourly, weekly, monthly or yearly pay, counted automatically (fictional people until Phase 2 is done)
 - [x] Look back at any month or year
 - [ ] Profit margin
 - [ ] Polished design with light and dark mode
@@ -79,7 +81,7 @@ Start only when several restaurants want to keep using ServeOS.
 ## Phase 7: ServeOS Insights
 
 - [ ] Plain-language questions and explained recommendations
-- [ ] Receipt reading (OCR), always confirmed by a person
+- [ ] Receipt reading (OCR) that sorts items such as chicken or rice, puts the rest under Other groceries, and is always confirmed by a person
 - [ ] Sales forecasting, once there is enough history
 
 The backend calculates every figure. AI only explains it and never invents a number.

@@ -1,14 +1,19 @@
 import { useState } from 'react';
 
 import { addExpense, getExpenses } from './api.js';
-import { CATEGORIES, isSameExpense } from './expenses.js';
+import { CATEGORIES, findCategory, isSameExpense } from './expenses.js';
 import { formatMoney, parseMoney, toDateText } from './format.js';
 import MoneyInput from './MoneyInput.jsx';
+
+// The choice that lets people type their own name
+const CUSTOM = 'custom';
 
 export default function AddExpense({ onSaved, onCancel }) {
   const [date, setDate] = useState(toDateText(new Date()));
   const [amountText, setAmountText] = useState('');
   const [category, setCategory] = useState('FOOD');
+  const [choice, setChoice] = useState('');
+  const [customItem, setCustomItem] = useState('');
   const [spread, setSpread] = useState(false);
   const [note, setNote] = useState('');
   const [saving, setSaving] = useState(false);
@@ -16,6 +21,9 @@ export default function AddExpense({ onSaved, onCancel }) {
   const [duplicate, setDuplicate] = useState(false);
 
   const amount = parseMoney(amountText);
+  const { label: categoryName, items, blankLabel } = findCategory(category);
+  const typesOwnName = category === 'OTHER' || choice === CUSTOM;
+  const item = (typesOwnName ? customItem.trim() : choice) || null;
 
   // Changing anything means the earlier "already added" warning may no longer be true.
   function change(setter) {
@@ -27,7 +35,9 @@ export default function AddExpense({ onSaved, onCancel }) {
 
   function chooseCategory(value) {
     change(setCategory)(value);
-    setSpread(value === 'RENT');
+    setChoice('');
+    setCustomItem('');
+    setSpread(Boolean(findCategory(value).monthly));
   }
 
   async function save(event) {
@@ -37,7 +47,12 @@ export default function AddExpense({ onSaved, onCancel }) {
       return;
     }
 
-    const expense = { date, amount, category, note: note.trim() || null, spreadOverMonth: spread };
+    if (typesOwnName && !item) {
+      setError('Type a name for this expense.');
+      return;
+    }
+
+    const expense = { date, amount, category, item, note: note.trim() || null, spreadOverMonth: spread };
     setSaving(true);
     setError('');
     try {
@@ -70,6 +85,30 @@ export default function AddExpense({ onSaved, onCancel }) {
           ))}
         </select>
       </label>
+      {items.length > 0 && (
+        <label className="field">
+          Which one?
+          <select required={!blankLabel} value={choice} onChange={(event) => change(setChoice)(event.target.value)}>
+            <option value="">{blankLabel ?? 'Choose one'}</option>
+            {items.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+            <option value={CUSTOM}>Other (type your own)</option>
+          </select>
+        </label>
+      )}
+      {typesOwnName && (
+        <label className="field">
+          Name
+          <input
+            type="text"
+            required
+            maxLength={60}
+            value={customItem}
+            onChange={(event) => change(setCustomItem)(event.target.value)}
+          />
+        </label>
+      )}
       <label className="field">
         Date
         <input type="date" required value={date} onChange={(event) => change(setDate)(event.target.value)} />
@@ -88,7 +127,7 @@ export default function AddExpense({ onSaved, onCancel }) {
           <input type="radio" name="spread" checked={spread} onChange={() => setSpread(true)} />
           <span>
             Split evenly across the month
-            <small>For rent, or groceries you buy once a month</small>
+            <small>For rent, monthly bills or monthly groceries</small>
           </span>
         </label>
       </fieldset>
@@ -101,7 +140,7 @@ export default function AddExpense({ onSaved, onCancel }) {
       {error && <p role="alert" className="error">{error}</p>}
       {duplicate && (
         <p role="alert" className="warning">
-          You already added {formatMoney(amount)} for this category on this day. Add it again?
+          You already added {formatMoney(amount)} for {item ?? categoryName} on this day. Add it again?
         </p>
       )}
       <div className="actions">

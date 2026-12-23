@@ -13,12 +13,21 @@ public record ExpenseRequest(
 		@NotNull LocalDate date,
 		@NotNull @DecimalMin("0.01") @Digits(integer = 10, fraction = 2) BigDecimal amount,
 		@NotNull ExpenseCategory category,
+		@Size(max = 60) String item,
 		@Size(max = 255) String note,
 		Boolean spreadOverMonth) {
 
-	// If nobody chose, spread rent across the month and count everything else on its own day.
+	// If nobody chose, spread monthly bills and count everything else on its own day.
 	boolean shouldSpread() {
-		return spreadOverMonth != null ? spreadOverMonth : category == ExpenseCategory.RENT;
+		if (spreadOverMonth != null) {
+			return spreadOverMonth;
+		}
+		return category == ExpenseCategory.RENT || category == ExpenseCategory.UTILITIES;
+	}
+
+	// Treat an empty box the same as no name at all.
+	String cleanItem() {
+		return item == null || item.isBlank() ? null : item.strip();
 	}
 
 }

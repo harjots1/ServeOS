@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { deleteDailySales, deleteExpense, getMonths, getProfit } from './api.js';
+import CategoryTotals from './CategoryTotals.jsx';
 import EntryList from './EntryList.jsx';
 import { categoryLabel } from './expenses.js';
 import { formatMoney, profitMessage, shortDate, toDateText } from './format.js';
@@ -97,6 +98,7 @@ export default function Home({ onAddSales, onAddExpense, onMessage }) {
         <button type="button" onClick={onAddExpense}>Add expense</button>
       </div>
 
+      {summary?.categoryTotals.length > 0 && <CategoryTotals totals={summary.categoryTotals} />}
       {result?.months && <MonthList months={result.months} onOpen={openMonth} />}
 
       {summary && period !== 'YEAR' && (
@@ -120,9 +122,9 @@ export default function Home({ onAddSales, onAddExpense, onMessage }) {
               title="Your expenses"
               entries={summary.expenseLines.map((line) => ({
                 id: line.id,
-                label: categoryLabel(line.category),
+                label: line.item ?? categoryLabel(line.category),
                 details: [
-                  line.note ? `${line.note}, ${shortDate(line.date)}` : shortDate(line.date),
+                  [line.item && categoryLabel(line.category), line.note, shortDate(line.date)].filter(Boolean).join(', '),
                   ...(line.spreadOverMonth ? [`${formatMoney(line.amount)} split across the month`] : []),
                 ],
                 counted: line.countedAmount,

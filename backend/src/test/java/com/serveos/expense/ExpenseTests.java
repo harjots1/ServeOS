@@ -51,7 +51,7 @@ class ExpenseTests {
 	}
 
 	private static Expense expense(boolean spread) {
-		return new Expense(new Restaurant("Test"), DEC_1, new BigDecimal("3000.00"), ExpenseCategory.RENT, null,
+		return new Expense(new Restaurant("Test"), DEC_1, new BigDecimal("3000.00"), ExpenseCategory.RENT, null, null,
 				spread);
 	}
 

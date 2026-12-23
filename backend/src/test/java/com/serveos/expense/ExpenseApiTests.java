@@ -81,10 +81,11 @@ class ExpenseApiTests {
 	}
 
 	@Test
-	void spreadsOnlyRentUnlessTold() throws Exception {
+	void spreadsOnlyMonthlyBillsUnlessTold() throws Exception {
 		Long id = newRestaurant("Test Restaurant");
 
 		addExpense(id, "3000.00", "RENT").andExpect(jsonPath("$.spreadOverMonth").value(true));
+		addExpense(id, "95.50", "UTILITIES").andExpect(jsonPath("$.spreadOverMonth").value(true));
 		addExpense(id, "20.00", "FOOD").andExpect(jsonPath("$.spreadOverMonth").value(false));
 	}
 
@@ -100,6 +101,27 @@ class ExpenseApiTests {
 		mvc.perform(delete("/api/restaurants/{id}/expenses/{expenseId}", owner, expenseId))
 			.andExpect(status().isNoContent());
 		mvc.perform(get("/api/restaurants/{id}/expenses", owner)).andExpect(jsonPath("$", hasSize(0)));
+	}
+
+	@Test
+	void savesTheNameOfTheItem() throws Exception {
+		addItem(newRestaurant("Test Restaurant"), "  Electricity ").andExpect(status().isCreated())
+			.andExpect(jsonPath("$.item").value("Electricity"));
+	}
+
+	@Test
+	void rejectsAnItemNameThatIsTooLong() throws Exception {
+		addItem(newRestaurant("Test Restaurant"), "x".repeat(61)).andExpect(status().isBadRequest());
+	}
+
+	private ResultActions addItem(Long restaurantId, String item) throws Exception {
+		String json = """
+				{"date": "2026-12-22", "amount": 95.50, "category": "UTILITIES", "item": "%s"}
+				""".formatted(item);
+
+		return mvc.perform(post("/api/restaurants/{id}/expenses", restaurantId)
+			.contentType(MediaType.APPLICATION_JSON)
+			.content(json));
 	}
 
 	private Long newRestaurant(String name) {
