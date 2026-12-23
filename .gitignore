@@ -1,0 +1,6 @@
+# Secrets stay on this computer
+.env
+
+# Local editor files
+.vscode/
+.idea/

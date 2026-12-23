@@ -1,0 +1,14 @@
+package com.serveos.sales;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DailySalesRepository extends JpaRepository<DailySales, Long> {
+
+	List<DailySales> findByRestaurantIdOrderBySaleDateDesc(Long restaurantId);
+
+	boolean existsByRestaurantIdAndSaleDate(Long restaurantId, LocalDate saleDate);
+
+}

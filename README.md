@@ -1,0 +1,52 @@
+# ServeOS
+
+A simple way for independent restaurants to see whether they made money.
+
+ServeOS is in early development. It currently saves daily sales and expenses for each restaurant. See the [roadmap](ROADMAP.md) for what comes next.
+
+> **Not ready for real data.** There is no login yet, so run it only on your own computer with made-up numbers.
+
+## Built with
+
+Java 21, Spring Boot, PostgreSQL, Flyway, Docker and Testcontainers. A React website is planned.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Browser --> Controller --> Service --> Repository --> PostgreSQL
+```
+
+- Every sale and expense belongs to one restaurant.
+- Money uses `BigDecimal`, so cents are exact.
+- A day's sales can only be entered once.
+- Bad data is checked in Java and again by the database.
+
+## Run it on Windows
+
+You need Java 21 (Eclipse Temurin) and Docker Desktop.
+
+1. Copy `.env.example` to `.env` and choose a password.
+2. Start Docker Desktop.
+3. Run `start-backend.cmd`.
+4. Open <http://localhost:8080/api/restaurants/1/daily-sales>.
+
+## API
+
+| Method | Address | What it does |
+|---|---|---|
+| GET | `/api/restaurants/{id}/daily-sales` | List daily sales |
+| POST | `/api/restaurants/{id}/daily-sales` | Add one day's sales |
+| GET | `/api/restaurants/{id}/expenses` | List expenses |
+| POST | `/api/restaurants/{id}/expenses` | Add an expense |
+| GET | `/api/profit` | Sample profit (made-up numbers) |
+
+## Run the tests
+
+With Docker running and `JAVA_HOME` set to Java 21, run this in the `backend` folder:
+
+```powershell
+.\mvnw.cmd test
+```
+
+The tests use their own temporary database.

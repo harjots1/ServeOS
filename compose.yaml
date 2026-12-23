@@ -1,0 +1,16 @@
+services:
+  database:
+    image: postgres:17-alpine            # The program to run: PostgreSQL version 17
+    env_file: .env                       # Reads the database name, user and password
+    ports:
+      - "127.0.0.1:5432:5432"            # Only this computer can connect
+    volumes:
+      - database-data:/var/lib/postgresql/data   # Keeps data when the container is replaced
+    healthcheck:                         # Lets Docker know when the database is ready
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  database-data:
