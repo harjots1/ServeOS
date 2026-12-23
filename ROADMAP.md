@@ -1,62 +1,101 @@
 # ServeOS roadmap
 
-Goal: show an independent restaurant owner whether they made money, with as little effort as possible.
-First pilot: Akbar Restaurant.
+**Goal:** help independent restaurant owners understand their business without accounting or technical knowledge.
 
-## Core build
+**First pilot:** Akbar Restaurant.
 
-- [x] Step 1: First running backend (sample profit at `/api/profit`)
-- [x] Step 2: Save daily sales and expenses in PostgreSQL, running in Docker
-  - [x] Database tables, each row linked to one restaurant
-  - [x] Add and list expenses
-  - [x] Add and list daily sales
-- [x] Step 3: Calculate daily, weekly and monthly profit, and delete mistaken expenses
-- [ ] Step 4: Three simple screens in React
-  - [x] Home
-  - [ ] Add sales
-  - [ ] Add expense, with a warning before adding the same one twice
-- [ ] Step 5: Login, with owner and staff roles
-- [ ] Step 6: Put it online and pilot it at Akbar
+There are no dates. Each phase ends with something that works, and the next phase starts only when the "Done when" line is true.
 
-## Business Management (after the pilot, ordered by what Akbar asks for)
+## Done
 
-- [ ] Receipt uploads
-- [ ] DoorDash and Uber Eats commission tracking
-- [ ] Labor and food cost percentages
-- [ ] Financial report exports
-- [ ] Inventory management
-- [ ] Employee scheduling
+- [x] First running backend
+- [x] Daily sales and expenses saved in PostgreSQL, each row linked to one restaurant
+- [x] Profit by day, week and month, with costs such as rent split across the month
+- [x] Website Home screen
 
-## ServeOS Secure
+## Phase 1: Finish the everyday basics
 
-Needed before real restaurant data goes online (Steps 5 and 6):
+- [ ] Add sales and Add expense screens (in progress)
+- [ ] Warning before adding the same expense twice
+- [ ] Move the website from JavaScript to TypeScript
+- [ ] Run all tests on GitHub after every push (GitHub Actions)
+- [ ] See, correct and delete past sales and expenses
+- [ ] Show where the money went, by category
+- [ ] Yearly summary and profit margin
+- [ ] Polished design with light and dark mode
+- [ ] Architecture document
 
-- [ ] Secure password hashing
-- [ ] Role-based access control
-- [ ] Financial activity audit logs
+**Done when:** a day's sales can be entered in under 30 seconds, and any mistake can be fixed on the website.
 
-Afterwards:
+## Phase 2: ServeOS Secure, part 1
 
-- [ ] Employee account provisioning and deprovisioning
-- [ ] Multi-factor authentication
-- [ ] Suspicious login detection
+- [ ] Accounts with secure password hashing (Spring Security)
+- [ ] Owner, manager and staff roles
+- [ ] Every request checked: who is this, and do they belong to this restaurant?
+- [ ] Add and remove staff access
+- [ ] Audit log of every financial change
+
+**Done when:** tests prove that one restaurant can't see or change another's data, and staff can't open owner-only pages.
+
+## Phase 3: Go online and pilot
+
+- [ ] Hosting with HTTPS, and the demo data removed
+- [ ] Automatic backups, plus a practice restore
+- [ ] Error monitoring
+- [ ] MFA for owners
+- [ ] Installable on phones (progressive web app)
+- [ ] Second language, chosen with the pilot restaurant
+
+**Done when:** the pilot restaurant uses it every week for a month without reminders. **Stop here and learn before building more.**
+
+## Phase 4: Save owners time
+
+- [ ] Recurring expenses
+- [ ] Comparisons with earlier periods, trends and charts
+- [ ] CSV export, then PDF
+- [ ] Receipt photos
+- [ ] Break-even calculator
+- [ ] Weekly email summary (ServeOS Pulse)
+
+## Phase 5: Delivery and Guard
+
+- [ ] DoorDash and Uber Eats CSV imports
+- [ ] Commission and fee tracking, and payout checks
+- [ ] Suppliers and price history
+- [ ] Alerts for price increases, missing payouts and unusual changes
+
+## Phase 6: Paid product
+
+Start only when several restaurants want to keep using ServeOS.
+
+- [ ] Sign-up, free trial and subscription plans
+- [ ] Stripe billing, so ServeOS never stores card numbers
+- [ ] Session and device management, and suspicious login detection
 - [ ] Administrator security dashboard
+- [ ] Multiple locations
+
+## Phase 7: ServeOS Insights
+
+- [ ] Plain-language questions and explained recommendations
+- [ ] Receipt reading (OCR), always confirmed by a person
+- [ ] Sales forecasting, once there is enough history
+
+The backend calculates every figure. AI only explains it and never invents a number.
+
+## Later, if restaurants ask
+
+- **ServeOS Menu:** recipe costs, dish profitability, price suggestions
+- **ServeOS Operations:** inventory, low-stock alerts, scheduling, labor costs, checklists
+- **Marketing:** draft posts and offers for slow days
+- Cash flow tracking, mobile notifications and official delivery integrations
+- English, Punjabi, Hindi, Spanish and Urdu (Urdu reads right to left)
 
 ## Project rules
 
-- Money uses `BigDecimal`, never `double`.
-- Passwords and database credentials never go into Git.
-- Every feature has automated tests.
-- Only made-up data until login works.
-
-## Startup vision
-
-ServeOS tells an owner what changed and what to do about it, in plain words. In order:
-
-1. **Profit:** sales, expenses and clear profit. Free pilot at Akbar.
-2. **AI insights:** explain changes, read receipts, flag unusual costs. Monthly subscription.
-3. **AI marketing:** draft posts and offers for slow days. Higher-priced plan.
-4. **ServeOS Secure:** MFA for everyone; advanced controls for multi-location restaurants.
-
-Many restaurants share one ServeOS, but none may see another's data (multi-tenancy).
-A payment company handles subscription cards, so ServeOS never stores them.
+- One application, split into clear modules (a modular monolith).
+- Every business record belongs to a restaurant.
+- Money uses `BigDecimal` in the backend, never `double`.
+- Passwords and credentials never go into Git.
+- Inputs are validated, and every feature has automated tests.
+- Only fictional data during development and in screenshots.
+- Large, clear text and plain words, usable on a phone and with a screen reader.
