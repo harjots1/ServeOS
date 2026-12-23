@@ -8,13 +8,14 @@ import java.time.temporal.TemporalAdjusters;
 // Counting future days would add their rent before they had any sales.
 public enum ProfitPeriod {
 
-	DAY, WEEK, MONTH;
+	DAY, WEEK, MONTH, YEAR;
 
 	LocalDate startFor(LocalDate date) {
 		return switch (this) {
 			case DAY -> date;
 			case WEEK -> date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
 			case MONTH -> date.withDayOfMonth(1);
+			case YEAR -> date.withDayOfYear(1);
 		};
 	}
 

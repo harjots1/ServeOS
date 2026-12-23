@@ -47,6 +47,15 @@ public class DailySalesService {
 			.toList();
 	}
 
+	@Transactional
+	public void delete(Long restaurantId, Long salesId) {
+		// Look for both IDs, so one restaurant can't delete another's sales by guessing a number.
+		DailySales sales = dailySales.findByIdAndRestaurantId(salesId, restaurantId)
+			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Sales not found"));
+
+		dailySales.delete(sales);
+	}
+
 	private Restaurant findRestaurant(Long restaurantId) {
 		return restaurants.findById(restaurantId)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant not found"));

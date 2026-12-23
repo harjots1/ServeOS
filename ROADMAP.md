@@ -19,10 +19,11 @@ There are no dates. Each phase ends with something that works, and the next phas
 - [x] Warning before adding the same expense twice
 - [ ] Move the website from JavaScript to TypeScript
 - [ ] Run all tests on GitHub after every push (GitHub Actions)
-- [x] See and remove expenses
-- [ ] Correct expenses, and see, correct and remove sales
+- [x] See and remove sales and expenses
+- [ ] Correct an entry without removing it first
 - [ ] Show where the money went, by category
-- [ ] Yearly summary and profit margin
+- [x] Look back at any month or year
+- [ ] Profit margin
 - [ ] Polished design with light and dark mode
 - [ ] Architecture document
 

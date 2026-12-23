@@ -1,6 +1,7 @@
 package com.serveos.sales;
 
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -31,6 +32,9 @@ class DailySalesApiTests {
 
 	@Autowired
 	RestaurantRepository restaurants;
+
+	@Autowired
+	DailySalesRepository dailySales;
 
 	@Test
 	void savesAndListsADay() throws Exception {
@@ -74,6 +78,21 @@ class DailySalesApiTests {
 	@Test
 	void returnsNotFoundForAnUnknownRestaurant() throws Exception {
 		addSales(999_999L, "10.00").andExpect(status().isNotFound());
+	}
+
+	@Test
+	void deletesSalesOnlyForTheirOwnRestaurant() throws Exception {
+		Long owner = newRestaurant("Owner");
+		Long other = newRestaurant("Other");
+		addSales(owner, "850.00").andExpect(status().isCreated());
+		Long salesId = dailySales.findByRestaurantIdOrderBySaleDateDesc(owner).getFirst().getId();
+
+		mvc.perform(delete("/api/restaurants/{id}/daily-sales/{salesId}", other, salesId))
+			.andExpect(status().isNotFound());
+		mvc.perform(delete("/api/restaurants/{id}/daily-sales/{salesId}", owner, salesId))
+			.andExpect(status().isNoContent());
+		// The day is free again, so the corrected numbers can be added.
+		addSales(owner, "900.00").andExpect(status().isCreated());
 	}
 
 	private Long newRestaurant(String name) {

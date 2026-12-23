@@ -93,6 +93,37 @@ class ProfitApiTests {
 	}
 
 	@Test
+	void calculatesTheYearSoFar() throws Exception {
+		expenses.save(new Expense(restaurant, LocalDate.of(2026, 1, 31), new BigDecimal("40.00"), FOOD, null, false));
+		expenses.save(new Expense(restaurant, LocalDate.of(2025, 12, 31), new BigDecimal("70.00"), FOOD, null, false));
+
+		expectProfit("YEAR", "2026-01-01", 2300.00, 2490.00, -190.00);
+	}
+
+	@Test
+	void calculatesEveryMonthOfTheYearSoFar() throws Exception {
+		dailySales.save(new DailySales(restaurant, LocalDate.of(2026, 1, 15), new BigDecimal("600.00"),
+				BigDecimal.ZERO, BigDecimal.ZERO));
+
+		mvc.perform(get("/api/restaurants/{id}/profit/months", restaurant.getId()).param("date", "2026-12-22"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.length()").value(12))
+			.andExpect(jsonPath("$[0].month").value(1))
+			.andExpect(jsonPath("$[0].profit").value(600.00))
+			.andExpect(jsonPath("$[1].sales").value(0))
+			.andExpect(jsonPath("$[11].sales").value(2300.00))
+			.andExpect(jsonPath("$[11].expenses").value(2450.00))
+			.andExpect(jsonPath("$[11].profit").value(-150.00));
+	}
+
+	@Test
+	void listsTheSalesNewestFirst() throws Exception {
+		profit(restaurant.getId(), "MONTH").andExpect(jsonPath("$.salesLines.length()").value(3))
+			.andExpect(jsonPath("$.salesLines[0].date").value("2026-12-22"))
+			.andExpect(jsonPath("$.salesLines[0].total").value(1000.00));
+	}
+
+	@Test
 	void ignoresOtherRestaurants() throws Exception {
 		Restaurant other = restaurants.save(new Restaurant("Other"));
 

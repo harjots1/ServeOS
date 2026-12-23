@@ -17,7 +17,7 @@ beforeEach(() => {
       const status = url.endsWith('/daily-sales') ? salesStatus : 201;
       return { ok: status < 400, status, json: async () => ({}) };
     }
-    const body = url.endsWith('/expenses') ? savedExpenses : { sales: 10, expenses: 0, profit: 10, daysWithoutSales: 0, expenseLines: [] };
+    const body = url.endsWith('/expenses') ? savedExpenses : { sales: 10, expenses: 0, profit: 10, daysWithoutSales: 0, salesLines: [], expenseLines: [] };
     return { ok: true, status: 200, json: async () => body };
   });
   render(<App />);

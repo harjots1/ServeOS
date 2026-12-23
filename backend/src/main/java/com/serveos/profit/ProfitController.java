@@ -1,6 +1,7 @@
 package com.serveos.profit;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +24,13 @@ public class ProfitController {
 	public ProfitSummary getProfit(@PathVariable Long restaurantId, @RequestParam ProfitPeriod period,
 			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
 		return service.calculate(restaurantId, period, date);
+	}
+
+	// Example: /api/restaurants/1/profit/months?date=2026-12-22
+	@GetMapping("/api/restaurants/{restaurantId}/profit/months")
+	public List<MonthProfit> getMonths(@PathVariable Long restaurantId,
+			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+		return service.calculateMonths(restaurantId, date);
 	}
 
 }

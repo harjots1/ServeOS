@@ -2,7 +2,7 @@
 
 A simple way for independent restaurants to see whether they made money.
 
-ServeOS is in early development. It saves daily sales and expenses for each restaurant and calculates profit by day, week or month. See the [roadmap](ROADMAP.md) for what comes next.
+ServeOS is in early development. It saves daily sales and expenses for each restaurant and calculates profit by day, week, month or year. See the [roadmap](ROADMAP.md) for what comes next.
 
 > **Not ready for real data.** There is no login yet, so run it only on your own computer with made-up numbers.
 
@@ -16,11 +16,13 @@ ServeOS is in early development. It saves daily sales and expenses for each rest
 | Dec 22, 2026 | Step 4, part 1: website Home screen showing profit in plain words. 9 website tests |
 | Dec 22, 2026 | Step 4, part 2: Add sales and Add expense screens, monthly splitting and a duplicate warning. 19 website tests |
 | Dec 22, 2026 | Step 4, part 3: list and remove expenses, and a note when sales are missing. 27 backend and 22 website tests |
+| Dec 22, 2026 | Step 4, part 4: look back at any day, week, month or year, and remove a day of sales. 31 backend and 29 website tests |
 
-**The website so far: this month with its expenses, Add sales, and the warning before adding an expense twice** (made-up numbers)
+**The website so far: a month with its expenses, a full year, Add sales, and the warning before adding an expense twice** (made-up numbers)
 
 <p>
   <img src="docs/screenshots/step-4-expense-list.png" alt="Home screen showing this month, a note that sales are missing for 20 days, and a list of expenses with Remove buttons" width="270">
+  <img src="docs/screenshots/step-4-year.png" alt="Year view of 2025 with sales, expenses and profit for all 12 months" width="270">
   <img src="docs/screenshots/step-4-add-sales.png" alt="Add sales screen with cash, card and delivery amounts and their total" width="270">
   <img src="docs/screenshots/step-4-duplicate-warning.png" alt="Add expense screen asking whether to add the same 180 dollar expense again" width="270">
 </p>
@@ -68,10 +70,12 @@ You need Java 21 (Eclipse Temurin), Node.js and Docker Desktop.
 |---|---|---|
 | GET | `/api/restaurants/{id}/daily-sales` | List daily sales |
 | POST | `/api/restaurants/{id}/daily-sales` | Add one day's sales |
+| DELETE | `/api/restaurants/{id}/daily-sales/{salesId}` | Delete one day's sales |
 | GET | `/api/restaurants/{id}/expenses` | List expenses |
 | POST | `/api/restaurants/{id}/expenses` | Add an expense |
 | DELETE | `/api/restaurants/{id}/expenses/{expenseId}` | Delete an expense |
-| GET | `/api/restaurants/{id}/profit?period=MONTH&date=2026-12-22` | Profit for a `DAY`, `WEEK` or `MONTH` up to that date |
+| GET | `/api/restaurants/{id}/profit?period=MONTH&date=2026-12-22` | Profit for a `DAY`, `WEEK`, `MONTH` or `YEAR` up to that date |
+| GET | `/api/restaurants/{id}/profit/months?date=2026-12-22` | Profit for each month of that year |
 
 ## Run the tests
 

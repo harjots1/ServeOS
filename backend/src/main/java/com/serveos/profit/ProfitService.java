@@ -37,9 +37,7 @@ public class ProfitService {
 
 	@Transactional(readOnly = true)
 	public ProfitSummary calculate(Long restaurantId, ProfitPeriod period, LocalDate to) {
-		if (!restaurants.existsById(restaurantId)) {
-			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant not found");
-		}
+		requireRestaurant(restaurantId);
 		LocalDate from = period.startFor(to);
 
 		List<DailySales> salesInPeriod = dailySales.findByRestaurantIdAndSaleDateBetween(restaurantId, from, to);
@@ -52,7 +50,36 @@ public class ProfitService {
 		long daysWithoutSales = ChronoUnit.DAYS.between(from, to) + 1 - salesInPeriod.size();
 
 		return ProfitSummary.of(from, to, addSales(salesInPeriod), addExpenses(possibleExpenses, from, to),
-				daysWithoutSales, listExpenses(possibleExpenses, from, to));
+				daysWithoutSales, listSales(salesInPeriod), listExpenses(possibleExpenses, from, to));
+	}
+
+	// One total for each month of the year, from January up to the given date.
+	@Transactional(readOnly = true)
+	public List<MonthProfit> calculateMonths(Long restaurantId, LocalDate to) {
+		requireRestaurant(restaurantId);
+		LocalDate yearStart = ProfitPeriod.YEAR.startFor(to);
+		List<DailySales> yearSales = dailySales.findByRestaurantIdAndSaleDateBetween(restaurantId, yearStart, to);
+		List<Expense> yearExpenses = expenses.findByRestaurantIdAndExpenseDateBetween(restaurantId, yearStart,
+				YearMonth.from(to).atEndOfMonth());
+
+		List<MonthProfit> months = new ArrayList<>();
+		for (int number = 1; number <= to.getMonthValue(); number++) {
+			YearMonth month = YearMonth.of(to.getYear(), number);
+			LocalDate first = month.atDay(1);
+			LocalDate last = month.equals(YearMonth.from(to)) ? to : month.atEndOfMonth();
+
+			BigDecimal sales = addSales(
+					yearSales.stream().filter((day) -> YearMonth.from(day.getSaleDate()).equals(month)).toList());
+			BigDecimal costs = addExpenses(yearExpenses, first, last);
+			months.add(new MonthProfit(number, sales, costs, sales.subtract(costs)));
+		}
+		return months;
+	}
+
+	private void requireRestaurant(Long restaurantId) {
+		if (!restaurants.existsById(restaurantId)) {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant not found");
+		}
 	}
 
 	static BigDecimal addSales(List<DailySales> salesList) {
@@ -69,6 +96,13 @@ public class ProfitService {
 			total = total.add(expense.amountFor(from, to));
 		}
 		return total;
+	}
+
+	static List<SalesLine> listSales(List<DailySales> salesList) {
+		return salesList.stream()
+			.map(SalesLine::from)
+			.sorted(Comparator.comparing(SalesLine::date).reversed())
+			.toList();
 	}
 
 	// Only the expenses that count in this period, newest first.

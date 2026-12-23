@@ -49,7 +49,7 @@ button:focus-visible {
 
 .periods {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.5rem;
 }
 
@@ -328,4 +328,45 @@ legend {
   color: var(--card);
   background: var(--red);
   border-color: var(--red);
+}
+
+.mover {
+  display: grid;
+  grid-template-columns: 3rem 1fr 3rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.mover p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.mover small {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+
+.mover button {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.month {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+  border: 0;
+}
+
+.month small {
+  display: block;
+  color: var(--quiet);
 }

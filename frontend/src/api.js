@@ -39,3 +39,11 @@ export function addExpense(expense) {
 export function deleteExpense(id) {
   return request(`/expenses/${id}`, { method: 'DELETE' });
 }
+
+export function getMonths(date) {
+  return request(`/profit/months?date=${date}`);
+}
+
+export function deleteDailySales(id) {
+  return request(`/daily-sales/${id}`, { method: 'DELETE' });
+}
