@@ -6,6 +6,17 @@ ServeOS is in early development. It currently saves daily sales and expenses for
 
 > **Not ready for real data.** There is no login yet, so run it only on your own computer with made-up numbers.
 
+## Progress
+
+| Date | What was added |
+|---|---|
+| Dec 22, 2026 | Step 1: first running backend |
+| Dec 22, 2026 | Step 2: daily sales and expenses saved in PostgreSQL, with 14 automated tests |
+
+**Step 2: a saved day of sales, with the total worked out by ServeOS** (made-up numbers)
+
+![JSON response showing cash, card and delivery sales with a total of 1460.50](docs/screenshots/step-2-daily-sales.png)
+
 ## Built with
 
 Java 21, Spring Boot, PostgreSQL, Flyway, Docker and Testcontainers. A React website is planned.
