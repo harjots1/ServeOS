@@ -14,10 +14,15 @@ ServeOS is in early development. It saves daily sales and expenses for each rest
 | Dec 22, 2026 | Step 2: daily sales and expenses saved in PostgreSQL, with 14 automated tests |
 | Dec 22, 2026 | Step 3: real profit by day, week and month, with rent spread across its month. 25 automated tests |
 | Dec 22, 2026 | Step 4, part 1: website Home screen showing profit in plain words. 9 website tests |
+| Dec 22, 2026 | Step 4, part 2: Add sales and Add expense screens, monthly splitting and a duplicate warning. 19 website tests |
 
-**Step 4: the Home screen** (made-up numbers)
+**The website so far: Home, Add sales, and the warning before adding an expense twice** (made-up numbers)
 
-<img src="docs/screenshots/step-4-home.png" alt="ServeOS Home screen showing a profit of 1,185 dollars, with sales and expenses below" width="420">
+<p>
+  <img src="docs/screenshots/step-4-home.png" alt="Home screen showing a profit of 1,185 dollars" width="270">
+  <img src="docs/screenshots/step-4-add-sales.png" alt="Add sales screen with cash, card and delivery amounts and their total" width="270">
+  <img src="docs/screenshots/step-4-duplicate-warning.png" alt="Add expense screen asking whether to add the same 180 dollar expense again" width="270">
+</p>
 
 **Step 3: profit for one day, calculated from saved sales and expenses** (made-up numbers)
 

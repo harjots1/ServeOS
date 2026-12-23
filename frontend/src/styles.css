@@ -59,7 +59,7 @@ button:focus-visible {
   border-color: var(--ink);
 }
 
-.result {
+.card {
   margin-top: 1rem;
   padding: 1.5rem;
   background: var(--card);
@@ -123,4 +123,158 @@ dd {
   margin: 0.75rem 0 0;
   font-size: 0.875rem;
   color: var(--quiet);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primary {
+  color: var(--card);
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.saved {
+  margin: 0;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.saved:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 1.375rem;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  color: var(--quiet);
+}
+
+.field {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8b9084;
+  border-radius: 0.5rem;
+}
+
+.field > input,
+.field > select,
+.money {
+  margin-top: 0.375rem;
+}
+
+.money {
+  position: relative;
+  display: block;
+}
+
+.money::before {
+  content: "$";
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  font-weight: 400;
+  color: var(--quiet);
+  transform: translateY(-50%);
+}
+
+.money input {
+  padding-left: 1.75rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 1px;
+}
+
+fieldset {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 0.375rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.choice:has(:checked) {
+  border-color: var(--green);
+}
+
+.choice input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--green);
+}
+
+.choice small {
+  display: block;
+  color: var(--quiet);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  font-size: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.error,
+.warning {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
+.error {
+  color: var(--red);
+}
+
+.warning {
+  padding: 0.75rem;
+  background: #fbeccb;
+  border-radius: 0.5rem;
 }

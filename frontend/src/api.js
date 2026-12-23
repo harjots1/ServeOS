@@ -1,10 +1,36 @@
 // The demo restaurant. After login is added (Step 5), this will come from the signed-in user.
 const RESTAURANT_ID = 1;
 
-export async function getProfit(period, date) {
-  const response = await fetch(`/api/restaurants/${RESTAURANT_ID}/profit?period=${period}&date=${date}`);
+async function request(path, options) {
+  const response = await fetch(`/api/restaurants/${RESTAURANT_ID}${path}`, options);
   if (!response.ok) {
-    throw new Error(`Profit request failed with status ${response.status}`);
+    const error = new Error(`Request failed with status ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
+}
+
+function post(path, body) {
+  return request(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+export function getProfit(period, date) {
+  return request(`/profit?period=${period}&date=${date}`);
+}
+
+export function getExpenses() {
+  return request('/expenses');
+}
+
+export function addDailySales(sales) {
+  return post('/daily-sales', sales);
+}
+
+export function addExpense(expense) {
+  return post('/expenses', expense);
 }

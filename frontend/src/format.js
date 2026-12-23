@@ -5,6 +5,12 @@ export function formatMoney(amount) {
   return dollars.format(amount);
 }
 
+// Turns what someone typed, such as "$1,250.50", into a number. Returns null if it isn't money.
+export function parseMoney(text) {
+  const cleaned = text.replace(/[$,\s]/g, '');
+  return /^\d{1,10}(\.\d{1,2})?$/.test(cleaned) ? Number(cleaned) : null;
+}
+
 // Today's date where the restaurant is, such as "2026-12-22".
 // toISOString() would use London time and switch to tomorrow during dinner service.
 export function toDateText(date) {

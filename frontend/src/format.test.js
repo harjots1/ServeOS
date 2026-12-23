@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatMoney, profitMessage, toDateText } from './format.js';
+import { formatMoney, parseMoney, profitMessage, toDateText } from './format.js';
 
 describe('formatMoney', () => {
   it('shows dollars and cents', () => {
@@ -26,5 +26,16 @@ describe('profitMessage', () => {
 
   it('says when the restaurant broke even', () => {
     expect(profitMessage(0)).toBe('You broke even.');
+  });
+});
+
+describe('parseMoney', () => {
+  it('accepts ordinary ways of typing money', () => {
+    expect(parseMoney('$1,250.50')).toBe(1250.5);
+    expect(parseMoney(' 850 ')).toBe(850);
+  });
+
+  it('rejects anything else', () => {
+    expect(['', 'abc', '-20', '1.999', '1.2.3'].map(parseMoney)).toEqual([null, null, null, null, null]);
   });
 });

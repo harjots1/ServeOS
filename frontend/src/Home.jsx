@@ -9,7 +9,7 @@ const PERIODS = [
   { value: 'MONTH', label: 'This month' },
 ];
 
-export default function Home() {
+export default function Home({ onAddSales, onAddExpense }) {
   // State is what the screen remembers. Changing it makes React redraw the screen.
   const [period, setPeriod] = useState('DAY');
   const [summary, setSummary] = useState(null);
@@ -37,9 +37,7 @@ export default function Home() {
   }, [period, attempt]);
 
   return (
-    <main className="page">
-      <h1 className="brand">ServeOS</h1>
-
+    <>
       <div className="periods" role="group" aria-label="Choose a period">
         {PERIODS.map(({ value, label }) => (
           <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(value)}>
@@ -48,7 +46,7 @@ export default function Home() {
         ))}
       </div>
 
-      <section className="result" aria-live="polite">
+      <section className="card result" aria-live="polite">
         {failed && (
           <>
             <p>We couldn’t load your profit. Check that ServeOS is running, then try again.</p>
@@ -60,7 +58,12 @@ export default function Home() {
         {!failed && !summary && <p>Loading…</p>}
         {summary && <Profit summary={summary} />}
       </section>
-    </main>
+
+      <div className="actions">
+        <button type="button" className="primary" onClick={onAddSales}>Add sales</button>
+        <button type="button" onClick={onAddExpense}>Add expense</button>
+      </div>
+    </>
   );
 }
 
@@ -88,7 +91,7 @@ function Profit({ summary }) {
         </div>
       </dl>
 
-      <p className="note">This is an estimate, not tax accounting. Rent is shared across the month.</p>
+      <p className="note">This is an estimate, not tax accounting. Some costs, such as rent, are split across the month.</p>
     </>
   );
 }

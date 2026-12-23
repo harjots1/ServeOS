@@ -15,8 +15,8 @@ There are no dates. Each phase ends with something that works, and the next phas
 
 ## Phase 1: Finish the everyday basics
 
-- [ ] Add sales and Add expense screens (in progress)
-- [ ] Warning before adding the same expense twice
+- [x] Add sales and Add expense screens
+- [x] Warning before adding the same expense twice
 - [ ] Move the website from JavaScript to TypeScript
 - [ ] Run all tests on GitHub after every push (GitHub Actions)
 - [ ] See, correct and delete past sales and expenses
