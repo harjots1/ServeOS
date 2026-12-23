@@ -8,7 +8,8 @@ async function request(path, options) {
     error.status = response.status;
     throw error;
   }
-  return response.json();
+  // 204 means "done, nothing to send back"
+  return response.status === 204 ? null : response.json();
 }
 
 function post(path, body) {
@@ -33,4 +34,8 @@ export function addDailySales(sales) {
 
 export function addExpense(expense) {
   return post('/expenses', expense);
+}
+
+export function deleteExpense(id) {
+  return request(`/expenses/${id}`, { method: 'DELETE' });
 }

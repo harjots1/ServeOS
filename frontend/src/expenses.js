@@ -7,6 +7,11 @@ export const CATEGORIES = [
   { value: 'OTHER', label: 'Other' },
 ];
 
+// RENT becomes "Rent"
+export function categoryLabel(value) {
+  return CATEGORIES.find((category) => category.value === value)?.label ?? value;
+}
+
 export function isSameExpense(first, second) {
   return first.date === second.date && first.amount === second.amount && first.category === second.category;
 }

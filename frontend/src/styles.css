@@ -278,3 +278,54 @@ legend {
   background: #fbeccb;
   border-radius: 0.5rem;
 }
+
+.lines {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lines li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.lines li:first-child {
+  border-top: 0;
+}
+
+.line {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.line > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.line small {
+  display: block;
+  color: var(--quiet);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+.quiet {
+  padding: 0 0.75rem;
+  font-weight: 400;
+}
+
+.confirm p {
+  margin: 0.75rem 0 0;
+}
+
+.danger {
+  color: var(--card);
+  background: var(--red);
+  border-color: var(--red);
+}

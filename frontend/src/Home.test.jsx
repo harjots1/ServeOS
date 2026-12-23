@@ -7,13 +7,36 @@ function reply(body, ok = true) {
   return Promise.resolve({ ok, status: ok ? 200 : 500, json: () => Promise.resolve(body) });
 }
 
+function summary(values) {
+  return {
+    from: '2026-12-22',
+    to: '2026-12-22',
+    sales: 0,
+    expenses: 0,
+    profit: 0,
+    daysWithoutSales: 0,
+    expenseLines: [],
+    ...values,
+  };
+}
+
+const rent = {
+  id: 6,
+  date: '2026-12-22',
+  category: 'RENT',
+  note: null,
+  amount: 3100,
+  spreadOverMonth: true,
+  countedAmount: 100,
+};
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
 
 it('shows profit, sales and expenses', async () => {
-  vi.stubGlobal('fetch', vi.fn(() => reply({ sales: 1460.5, expenses: 275.5, profit: 1185 })));
+  vi.stubGlobal('fetch', vi.fn(() => reply(summary({ sales: 1460.5, expenses: 275.5, profit: 1185 }))));
   render(<Home />);
 
   expect(await screen.findByText('$1,185.00')).toBeTruthy();
@@ -22,7 +45,7 @@ it('shows profit, sales and expenses', async () => {
 });
 
 it('asks for the month when "This month" is pressed', async () => {
-  const fetch = vi.fn(() => reply({ sales: 10, expenses: 0, profit: 10 }));
+  const fetch = vi.fn(() => reply(summary({ sales: 10, profit: 10 })));
   vi.stubGlobal('fetch', fetch);
   render(<Home />);
 
@@ -33,7 +56,7 @@ it('asks for the month when "This month" is pressed', async () => {
 });
 
 it('explains when nothing has been added', async () => {
-  vi.stubGlobal('fetch', vi.fn(() => reply({ sales: 0, expenses: 0, profit: 0 })));
+  vi.stubGlobal('fetch', vi.fn(() => reply(summary({}))));
   render(<Home />);
 
   expect(await screen.findByText(/No sales or expenses/)).toBeTruthy();
@@ -41,11 +64,47 @@ it('explains when nothing has been added', async () => {
 
 it('lets the person try again after an error', async () => {
   const fetch = vi.fn().mockReturnValueOnce(reply({}, false));
-  fetch.mockReturnValue(reply({ sales: 10, expenses: 0, profit: 10 }));
+  fetch.mockReturnValue(reply(summary({ sales: 10, profit: 10 })));
   vi.stubGlobal('fetch', fetch);
   render(<Home />);
 
   fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
 
   expect(await screen.findByText('Profit')).toBeTruthy();
+});
+
+it('explains that missing sales make profit look lower', async () => {
+  const month = summary({ from: '2026-12-01', sales: 1960.5, expenses: 2475.5, profit: -515, daysWithoutSales: 20 });
+  vi.stubGlobal('fetch', vi.fn(() => reply(month)));
+  render(<Home />);
+
+  expect(await screen.findByText(/Sales are missing for 20 days/)).toBeTruthy();
+});
+
+it('lists each expense with its category and amount', async () => {
+  vi.stubGlobal('fetch', vi.fn(() => reply(summary({ sales: 500, expenses: 100, profit: 400, expenseLines: [rent] }))));
+  render(<Home />);
+
+  expect(await screen.findByText('Rent')).toBeTruthy();
+  expect(screen.getByText('$3,100.00 split across the month')).toBeTruthy();
+  expect(screen.getByText('Dec 22')).toBeTruthy();
+});
+
+it('removes an expense only after asking', async () => {
+  const fetch = vi.fn((url, options) =>
+    options?.method === 'DELETE'
+      ? Promise.resolve({ ok: true, status: 204 })
+      : reply(summary({ sales: 500, expenses: 100, profit: 400, expenseLines: [rent] })),
+  );
+  const deletes = () => fetch.mock.calls.filter(([, options]) => options?.method === 'DELETE');
+  const onMessage = vi.fn();
+  vi.stubGlobal('fetch', fetch);
+  render(<Home onMessage={onMessage} />);
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Remove Rent, $3,100.00' }));
+  expect(deletes()).toHaveLength(0);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Yes, remove it' }));
+  await vi.waitFor(() => expect(onMessage).toHaveBeenCalledWith('Expense removed.'));
+  expect(deletes()[0][0]).toContain('/expenses/6');
 });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { getProfit } from './api.js';
+import ExpenseList from './ExpenseList.jsx';
 import { formatMoney, profitMessage, toDateText } from './format.js';
 
 const PERIODS = [
@@ -9,7 +10,7 @@ const PERIODS = [
   { value: 'MONTH', label: 'This month' },
 ];
 
-export default function Home({ onAddSales, onAddExpense }) {
+export default function Home({ onAddSales, onAddExpense, onMessage }) {
   // State is what the screen remembers. Changing it makes React redraw the screen.
   const [period, setPeriod] = useState('DAY');
   const [summary, setSummary] = useState(null);
@@ -63,12 +64,23 @@ export default function Home({ onAddSales, onAddExpense }) {
         <button type="button" className="primary" onClick={onAddSales}>Add sales</button>
         <button type="button" onClick={onAddExpense}>Add expense</button>
       </div>
+
+      {summary?.expenseLines.length > 0 && (
+        <ExpenseList
+          key={period}
+          lines={summary.expenseLines}
+          onRemoved={() => {
+            onMessage('Expense removed.');
+            setAttempt(attempt + 1);
+          }}
+        />
+      )}
     </>
   );
 }
 
 function Profit({ summary }) {
-  const { sales, expenses, profit } = summary;
+  const { sales, expenses, profit, from, to, daysWithoutSales } = summary;
 
   if (sales === 0 && expenses === 0) {
     return <p>No sales or expenses have been added for this period yet.</p>;
@@ -79,6 +91,13 @@ function Profit({ summary }) {
       <h2>Profit</h2>
       <p className={profit < 0 ? 'profit loss' : 'profit'}>{formatMoney(profit)}</p>
       <p className="message">{profitMessage(profit)}</p>
+      {daysWithoutSales > 0 && (
+        <p className="warning">
+          {from === to
+            ? 'You haven’t entered sales for this day yet.'
+            : `Sales are missing for ${daysWithoutSales} ${daysWithoutSales === 1 ? 'day' : 'days'}. If you were open, your real profit is higher than this.`}
+        </p>
+      )}
 
       <dl>
         <div>

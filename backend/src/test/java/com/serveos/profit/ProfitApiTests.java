@@ -76,6 +76,23 @@ class ProfitApiTests {
 	}
 
 	@Test
+	void listsWhatMakesUpTheExpenses() throws Exception {
+		profit(restaurant.getId(), "DAY").andExpect(jsonPath("$.expenseLines.length()").value(2))
+			.andExpect(jsonPath("$.expenseLines[0].category").value("FOOD"))
+			.andExpect(jsonPath("$.expenseLines[0].countedAmount").value(200.00))
+			.andExpect(jsonPath("$.expenseLines[1].category").value("RENT"))
+			.andExpect(jsonPath("$.expenseLines[1].amount").value(3100.00))
+			.andExpect(jsonPath("$.expenseLines[1].countedAmount").value(100.00));
+	}
+
+	@Test
+	void countsDaysWithoutSales() throws Exception {
+		profit(restaurant.getId(), "DAY").andExpect(jsonPath("$.daysWithoutSales").value(0));
+		// Sales exist for December 1, 21 and 22, so 19 of the first 22 days are missing.
+		profit(restaurant.getId(), "MONTH").andExpect(jsonPath("$.daysWithoutSales").value(19));
+	}
+
+	@Test
 	void ignoresOtherRestaurants() throws Exception {
 		Restaurant other = restaurants.save(new Restaurant("Other"));
 

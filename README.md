@@ -15,11 +15,12 @@ ServeOS is in early development. It saves daily sales and expenses for each rest
 | Dec 22, 2026 | Step 3: real profit by day, week and month, with rent spread across its month. 25 automated tests |
 | Dec 22, 2026 | Step 4, part 1: website Home screen showing profit in plain words. 9 website tests |
 | Dec 22, 2026 | Step 4, part 2: Add sales and Add expense screens, monthly splitting and a duplicate warning. 19 website tests |
+| Dec 22, 2026 | Step 4, part 3: list and remove expenses, and a note when sales are missing. 27 backend and 22 website tests |
 
-**The website so far: Home, Add sales, and the warning before adding an expense twice** (made-up numbers)
+**The website so far: this month with its expenses, Add sales, and the warning before adding an expense twice** (made-up numbers)
 
 <p>
-  <img src="docs/screenshots/step-4-home.png" alt="Home screen showing a profit of 1,185 dollars" width="270">
+  <img src="docs/screenshots/step-4-expense-list.png" alt="Home screen showing this month, a note that sales are missing for 20 days, and a list of expenses with Remove buttons" width="270">
   <img src="docs/screenshots/step-4-add-sales.png" alt="Add sales screen with cash, card and delivery amounts and their total" width="270">
   <img src="docs/screenshots/step-4-duplicate-warning.png" alt="Add expense screen asking whether to add the same 180 dollar expense again" width="270">
 </p>

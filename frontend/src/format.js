@@ -19,6 +19,12 @@ export function toDateText(date) {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
+// "2026-12-22" becomes "Dec 22"
+export function shortDate(dateText) {
+  const [year, month, day] = dateText.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
 export function profitMessage(profit) {
   if (profit > 0) {
     return 'You made money.';

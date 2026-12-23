@@ -23,7 +23,9 @@ export default function App() {
       <h1 className="brand">ServeOS</h1>
       <p role="status" className="saved">{message}</p>
 
-      {screen === 'home' && <Home onAddSales={() => open('sales')} onAddExpense={() => open('expense')} />}
+      {screen === 'home' && (
+        <Home onAddSales={() => open('sales')} onAddExpense={() => open('expense')} onMessage={setMessage} />
+      )}
       {screen === 'sales' && <AddSales onSaved={goHome} onCancel={() => goHome()} />}
       {screen === 'expense' && <AddExpense onSaved={goHome} onCancel={() => goHome()} />}
     </main>

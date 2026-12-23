@@ -3,6 +3,9 @@ package com.serveos.profit;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import com.serveos.expense.Expense;
@@ -45,7 +48,11 @@ public class ProfitService {
 		List<Expense> possibleExpenses = expenses.findByRestaurantIdAndExpenseDateBetween(restaurantId,
 				YearMonth.from(from).atDay(1), YearMonth.from(to).atEndOfMonth());
 
-		return ProfitSummary.of(from, to, addSales(salesInPeriod), addExpenses(possibleExpenses, from, to));
+		// Each day can only have one sales entry, so the missing days are simply days minus entries.
+		long daysWithoutSales = ChronoUnit.DAYS.between(from, to) + 1 - salesInPeriod.size();
+
+		return ProfitSummary.of(from, to, addSales(salesInPeriod), addExpenses(possibleExpenses, from, to),
+				daysWithoutSales, listExpenses(possibleExpenses, from, to));
 	}
 
 	static BigDecimal addSales(List<DailySales> salesList) {
@@ -62,6 +69,19 @@ public class ProfitService {
 			total = total.add(expense.amountFor(from, to));
 		}
 		return total;
+	}
+
+	// Only the expenses that count in this period, newest first.
+	static List<ExpenseLine> listExpenses(List<Expense> expenseList, LocalDate from, LocalDate to) {
+		List<ExpenseLine> lines = new ArrayList<>();
+		for (Expense expense : expenseList) {
+			BigDecimal counted = expense.amountFor(from, to);
+			if (counted.signum() > 0) {
+				lines.add(ExpenseLine.from(expense, counted));
+			}
+		}
+		lines.sort(Comparator.comparing(ExpenseLine::date).thenComparing(ExpenseLine::id).reversed());
+		return lines;
 	}
 
 }
