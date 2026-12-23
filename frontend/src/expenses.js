@@ -13,7 +13,7 @@ export const CATEGORIES = [
   {
     value: 'UTILITIES',
     label: 'Utilities',
-    items: ['Electricity', 'Gas', 'Water and sewer', 'Internet and phone', 'Trash pickup'],
+    items: ['Electricity', 'Gas', 'Water and sewer', 'Internet and phone', 'Trash pickup', 'Pest control'],
     monthly: true,
   },
   { value: 'OTHER', label: 'Other', items: [] },
