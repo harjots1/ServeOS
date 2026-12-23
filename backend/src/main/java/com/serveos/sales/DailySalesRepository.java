@@ -9,6 +9,8 @@ public interface DailySalesRepository extends JpaRepository<DailySales, Long> {
 
 	List<DailySales> findByRestaurantIdOrderBySaleDateDesc(Long restaurantId);
 
+	List<DailySales> findByRestaurantIdAndSaleDateBetween(Long restaurantId, LocalDate from, LocalDate to);
+
 	boolean existsByRestaurantIdAndSaleDate(Long restaurantId, LocalDate saleDate);
 
 }

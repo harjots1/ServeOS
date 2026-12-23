@@ -28,7 +28,7 @@ public class ExpenseService {
 	public ExpenseResponse add(Long restaurantId, ExpenseRequest request) {
 		Restaurant restaurant = findRestaurant(restaurantId);
 		Expense expense = new Expense(restaurant, request.date(), request.amount(), request.category(),
-				request.note());
+				request.note(), request.shouldSpread());
 
 		return ExpenseResponse.from(expenses.save(expense));
 	}
@@ -41,6 +41,15 @@ public class ExpenseService {
 			.stream()
 			.map(ExpenseResponse::from)
 			.toList();
+	}
+
+	@Transactional
+	public void delete(Long restaurantId, Long expenseId) {
+		// Look for both IDs, so one restaurant can't delete another's expense by guessing its number.
+		Expense expense = expenses.findByIdAndRestaurantId(expenseId, restaurantId)
+			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Expense not found"));
+
+		expenses.delete(expense);
 	}
 
 	private Restaurant findRestaurant(Long restaurantId) {

@@ -2,7 +2,7 @@
 
 A simple way for independent restaurants to see whether they made money.
 
-ServeOS is in early development. It currently saves daily sales and expenses for each restaurant. See the [roadmap](ROADMAP.md) for what comes next.
+ServeOS is in early development. It saves daily sales and expenses for each restaurant and calculates profit by day, week or month. See the [roadmap](ROADMAP.md) for what comes next.
 
 > **Not ready for real data.** There is no login yet, so run it only on your own computer with made-up numbers.
 
@@ -12,6 +12,11 @@ ServeOS is in early development. It currently saves daily sales and expenses for
 |---|---|
 | Dec 22, 2026 | Step 1: first running backend |
 | Dec 22, 2026 | Step 2: daily sales and expenses saved in PostgreSQL, with 14 automated tests |
+| Dec 22, 2026 | Step 3: real profit by day, week and month, with rent spread across its month. 25 automated tests |
+
+**Step 3: profit for one day, calculated from saved sales and expenses** (made-up numbers)
+
+![JSON response showing sales, expenses and profit for December 22](docs/screenshots/step-3-profit.png)
 
 **Step 2: a saved day of sales, with the total worked out by ServeOS** (made-up numbers)
 
@@ -30,6 +35,7 @@ flowchart LR
 
 - Every sale and expense belongs to one restaurant.
 - Money uses `BigDecimal`, so cents are exact.
+- Rent is shared across every day of its month, so one day can be compared with another.
 - A day's sales can only be entered once.
 - Bad data is checked in Java and again by the database.
 
@@ -50,7 +56,8 @@ You need Java 21 (Eclipse Temurin) and Docker Desktop.
 | POST | `/api/restaurants/{id}/daily-sales` | Add one day's sales |
 | GET | `/api/restaurants/{id}/expenses` | List expenses |
 | POST | `/api/restaurants/{id}/expenses` | Add an expense |
-| GET | `/api/profit` | Sample profit (made-up numbers) |
+| DELETE | `/api/restaurants/{id}/expenses/{expenseId}` | Delete an expense |
+| GET | `/api/restaurants/{id}/profit?period=MONTH&date=2026-12-22` | Profit for a `DAY`, `WEEK` or `MONTH` up to that date |
 
 ## Run the tests
 

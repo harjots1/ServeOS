@@ -5,6 +5,7 @@ import java.util.List;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -34,6 +35,12 @@ public class ExpenseController {
 	@ResponseStatus(HttpStatus.CREATED)
 	public ExpenseResponse add(@PathVariable Long restaurantId, @Valid @RequestBody ExpenseRequest request) {
 		return service.add(restaurantId, request);
+	}
+
+	@DeleteMapping("/{expenseId}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable Long restaurantId, @PathVariable Long expenseId) {
+		service.delete(restaurantId, expenseId);
 	}
 
 }

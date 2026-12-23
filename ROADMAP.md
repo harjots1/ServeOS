@@ -10,7 +10,7 @@ First pilot: Akbar Restaurant.
   - [x] Database tables, each row linked to one restaurant
   - [x] Add and list expenses
   - [x] Add and list daily sales
-- [ ] Step 3: Calculate daily, weekly and monthly profit from saved data
+- [x] Step 3: Calculate daily, weekly and monthly profit, and delete mistaken expenses
 - [ ] Step 4: Three simple screens in React: Home, Add sales, Add expense
 - [ ] Step 5: Login, with owner and staff roles
 - [ ] Step 6: Put it online and pilot it at Akbar

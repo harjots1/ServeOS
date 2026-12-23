@@ -1,6 +1,7 @@
 package com.serveos.expense;
 
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -31,6 +32,9 @@ class ExpenseApiTests {
 
 	@Autowired
 	RestaurantRepository restaurants;
+
+	@Autowired
+	ExpenseRepository expenses;
 
 	@Test
 	void savesAndListsAnExpense() throws Exception {
@@ -74,6 +78,28 @@ class ExpenseApiTests {
 	@Test
 	void returnsNotFoundForAnUnknownRestaurant() throws Exception {
 		addExpense(999_999L, "5.00", "FOOD").andExpect(status().isNotFound());
+	}
+
+	@Test
+	void spreadsOnlyRentUnlessTold() throws Exception {
+		Long id = newRestaurant("Test Restaurant");
+
+		addExpense(id, "3000.00", "RENT").andExpect(jsonPath("$.spreadOverMonth").value(true));
+		addExpense(id, "20.00", "FOOD").andExpect(jsonPath("$.spreadOverMonth").value(false));
+	}
+
+	@Test
+	void deletesAnExpenseOnlyForItsOwnRestaurant() throws Exception {
+		Long owner = newRestaurant("Owner");
+		Long other = newRestaurant("Other");
+		addExpense(owner, "95.50", "UTILITIES").andExpect(status().isCreated());
+		Long expenseId = expenses.findByRestaurantIdOrderByExpenseDateDescIdDesc(owner).getFirst().getId();
+
+		mvc.perform(delete("/api/restaurants/{id}/expenses/{expenseId}", other, expenseId))
+			.andExpect(status().isNotFound());
+		mvc.perform(delete("/api/restaurants/{id}/expenses/{expenseId}", owner, expenseId))
+			.andExpect(status().isNoContent());
+		mvc.perform(get("/api/restaurants/{id}/expenses", owner)).andExpect(jsonPath("$", hasSize(0)));
 	}
 
 	private Long newRestaurant(String name) {
